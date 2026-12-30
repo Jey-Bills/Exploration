@@ -1,0 +1,20 @@
+name: Import REA
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy morluto/rea into this repo
+        run: |
+          git clone --depth 1 https://github.com/morluto/rea.git /tmp/rea
+          rsync -a --exclude '.git' /tmp/rea/ ./
+          rm -f .gitignore
+          git config user.name "import-bot"
+          git config user.email "actions@github.com"
+          git add -A
+          git commit -m "Import morluto/rea content"
+          git push
